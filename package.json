@@ -1,0 +1,36 @@
+{
+  "name": "edutrain",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test:logic": "esbuild tests/quiz-logic.test.ts --bundle --platform=node --format=cjs --jsx=automatic --alias:@=./src --outfile=.test-build/quiz-logic.cjs --log-level=error && node .test-build/quiz-logic.cjs",
+    "test:parser": "esbuild tests/parser.test.ts --bundle --platform=node --format=cjs --jsx=automatic --alias:@=./src --outfile=.test-build/parser.cjs --log-level=error && node .test-build/parser.cjs",
+    "test:api": "esbuild tests/api-route.test.ts --bundle --platform=node --format=cjs --jsx=automatic --alias:@=./src --outfile=.test-build/api-route.cjs --log-level=error && node .test-build/api-route.cjs",
+    "test": "npm run test:logic && npm run test:parser && npm run test:api && npm run test:engine",
+    "test:engine": "esbuild tests/engine.test.ts --bundle --platform=node --format=cjs --jsx=automatic --alias:@=./src --outfile=.test-build/engine.cjs --log-level=error && node .test-build/engine.cjs"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "^0.187.0",
+    "unpdf": "^3.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.187.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}
